@@ -50,6 +50,17 @@ func TestHTTPCheckCaptureHeadersAndBodiesRequestSerialization(t *testing.T) {
 			},
 		},
 		{
+			name:   "create nullable port",
+			method: http.MethodPost,
+			path:   "/tests/http",
+			call: func(value *bool) error {
+				input := HttpCheckV2InputWithNullablePort{}
+				input.Test.CaptureHeadersAndBodies = value
+				_, _, err := testClient.CreateHttpCheckV2WithNullablePort(&input)
+				return err
+			},
+		},
+		{
 			name:   "update",
 			method: http.MethodPut,
 			path:   "/tests/http/41",
